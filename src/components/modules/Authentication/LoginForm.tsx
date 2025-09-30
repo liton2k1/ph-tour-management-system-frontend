@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -8,6 +9,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import config from "@/config";
 import { cn } from "@/lib/utils";
 import { useLoginMutation } from "@/redux/features/auth/auth.api";
 import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
@@ -28,7 +30,11 @@ export function LoginForm({
     } catch (err) {
       console.error(err);
 
-      if (err.status === 401) {
+      if ((err as any)?.data?.message === "Password does not match") {
+        toast.error("Invalid credentials");
+      }
+
+      if ((err as any)?.data?.message === "User is not verified") {
         toast.error("Your account is not verified");
         navigate("/verify", { state: data.email });
       }
@@ -54,7 +60,7 @@ export function LoginForm({
                   <FormLabel>Email</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="john@example.com"
+                      placeholder="example@gmail.com"
                       {...field}
                       value={field.value || ""}
                     />
@@ -95,7 +101,7 @@ export function LoginForm({
           </span>
         </div>
 
-        <Button
+        <Button onClick={() => window.open(`${config.baseUrl}/auth/google`)}
           type="button"
           variant="outline"
           className="w-full cursor-pointer"
