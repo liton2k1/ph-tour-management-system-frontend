@@ -21,12 +21,22 @@ export function LoginForm({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   const navigate = useNavigate();
-  const form = useForm();
+  const form = useForm({
+    // Only for development mode
+    defaultValues: {
+      email: "litonmia2k1@gmail.com",
+      password: "12345678",
+    },
+  });
   const [login] = useLoginMutation();
+
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       const res = await login(data).unwrap();
-      console.log(res);
+      if (res.success) {
+        toast.message("Logged in successfully !");
+        navigate("/");
+      }
     } catch (err) {
       console.error(err);
 
@@ -101,7 +111,8 @@ export function LoginForm({
           </span>
         </div>
 
-        <Button onClick={() => window.open(`${config.baseUrl}/auth/google`)}
+        <Button
+          onClick={() => window.open(`${config.baseUrl}/auth/google`)}
           type="button"
           variant="outline"
           className="w-full cursor-pointer"
