@@ -6,7 +6,7 @@ import { TRole } from "@/types";
 export const getSidebarItems = (useRole: TRole) => {
     switch (useRole) {
         case role.superAdmin:
-            return [...adminSidebarItems, ...userSidebarItems];
+            return [...adminSidebarItems];
         case role.admin:
             return [...adminSidebarItems];
         case role.user:
