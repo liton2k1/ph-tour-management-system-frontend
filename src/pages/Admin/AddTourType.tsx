@@ -1,3 +1,4 @@
+import AddTourModal from "@/components/modules/Admin/TourType/AddTourModal";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useGetTourTypeQuery } from "@/redux/features/tour/tour.api";
@@ -10,7 +11,7 @@ const AddTourType = () => {
         <div className="w-full max-w-7xl mx-auto p-5">
             <div className="flex justify-between mb-5">
                 <h3>Tour Type List</h3>
-                <Button>Add Tour Type</Button>
+                <AddTourModal />
             </div>
             <div className="border border-muted rounded-md">
                 <Table>

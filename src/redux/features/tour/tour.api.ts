@@ -4,10 +4,11 @@ export const tourApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         addTourType: builder.mutation({
             query: (tourTypeName) => ({
-                url: "/tour/tour-types",
+                url: "/tour/create-tour-type",
                 method: "POST",
-                data: tourTypeName
+                data: tourTypeName,
             }),
+            invalidatesTags: ["TOUR"],
         }),
 
         getTourType: builder.query({
