@@ -17,8 +17,21 @@ export const tourApi = baseApi.injectEndpoints({
                 method: "GET",
             }),
             transformResponse: (response) => response.data,
+            providesTags: ["TOUR"],
+        }),
+
+        deleteTourType: builder.mutation({
+            query: (tourTypeId) => ({
+                url: `/tour/tour-types/${tourTypeId}`,
+                method: "DELETE",
+            }),
+            invalidatesTags: ["TOUR"],
         }),
     }),
 });
 
-export const { useAddTourTypeMutation, useGetTourTypeQuery } = tourApi;
+export const {
+    useAddTourTypeMutation,
+    useGetTourTypeQuery,
+    useDeleteTourTypeMutation,
+} = tourApi;
