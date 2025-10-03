@@ -12,6 +12,12 @@ import Unauthorized from "@/pages/Unauthorized";
 import { withAuth } from "@/utils/withAuth";
 import { role } from "@/constants/role";
 import { TRole } from "@/types";
+import Tour from "@/pages/Tour";
+import TourDetails from "@/pages/TourDetails";
+import Booking from "@/pages/Booking";
+import Home from "@/pages/Home";
+import Success from "@/pages/Success";
+import Fail from "@/pages/Fail";
 
 export const router = createBrowserRouter([
   {
@@ -19,8 +25,24 @@ export const router = createBrowserRouter([
     path: "/",
     children: [
       {
+        Component: Home,
+        index: true,
+      },
+      {
         Component: About,
         path: "about",
+      },
+      {
+        Component: Tour,
+        path: "/tour",
+      },
+      {
+        Component: TourDetails,
+        path: "/tour/:id",
+      },
+      {
+        Component: withAuth(Booking),
+        path: "booking/:id",
       },
     ],
   },
@@ -55,5 +77,13 @@ export const router = createBrowserRouter([
   {
     Component: Unauthorized,
     path: "/unauthorized",
+  },
+  {
+    Component: Success,
+    path: "/payment/success",
+  },
+  {
+    Component: Fail,
+    path: "/payment/fail",
   },
 ]);
