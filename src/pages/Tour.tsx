@@ -24,7 +24,7 @@ export default function Tour() {
               <img
                 src={item.images[0]}
                 alt={item.title}
-                className="object-cover w-full h-full "
+                className="object-cover w-full h-full"
               />
             </div>
             <div className="p-6 flex-1">
