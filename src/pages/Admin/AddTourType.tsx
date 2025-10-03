@@ -9,16 +9,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  useDeleteTourTypeMutation,
-  useGetTourTypeQuery,
-} from "@/redux/features/tour/tour.api";
+import { useDeleteDivisionMutation } from "@/redux/features/division/division.api";
+import { useGetTourTypesQuery } from "@/redux/features/tour/tour.api";
 import { Trash } from "lucide-react";
 import { toast } from "sonner";
 
 const AddTourType = () => {
-  const { data } = useGetTourTypeQuery(undefined);
-  const [deleteTourType] = useDeleteTourTypeMutation();
+  const { data } = useGetTourTypesQuery(undefined);
+  const [deleteTourType] = useDeleteDivisionMutation();
 
   const handleDeleteTourType = async (tourId: string) => {
     try {
