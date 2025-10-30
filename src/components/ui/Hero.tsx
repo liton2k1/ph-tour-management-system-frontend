@@ -35,7 +35,7 @@ export default function HeroSection() {
         <div className="absolute bottom-0 right-1/4 w-64 sm:w-80 md:w-96 h-64 sm:h-80 md:h-96 bg-secondary opacity-10 dark:opacity-20 blur-3xl rounded-full"></div>
       </div>
 
-      <div className="container mx-auto px-4 sm:px-5 relative z-10">
+      <div className="container mx-auto px-5 relative z-10">
         <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16 items-center">
           {/* LEFT SIDE */}
           <div className="space-y-4 sm:space-y-6 lg:space-y-8 text-center lg:text-left">

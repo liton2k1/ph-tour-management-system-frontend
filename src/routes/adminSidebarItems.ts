@@ -1,7 +1,6 @@
 import AddDivision from "@/pages/Admin/AddDivision";
 import AddTour from "@/pages/Admin/AddTour";
 import AddTourType from "@/pages/Admin/AddTourType";
-// import Analytics from "@/pages/Admin/Analytics";
 import { ISidebarItem } from "@/types";
 import { lazy } from "react";
 
@@ -27,7 +26,7 @@ export const adminSidebarItems: ISidebarItem[] = [
                 component: AddTour
             },
             {
-                title: "Add Tour Type",
+                title: "Add Category",
                 url: "/admin/add-tour-type",
                 component: AddTourType
             },

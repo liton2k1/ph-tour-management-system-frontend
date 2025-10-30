@@ -1,4 +1,3 @@
-// import MultipleImageUploader from "@/components/MultipleImageUploader";
 import MultipleImageUploader from "@/components/MultipleImageUploader";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -91,39 +90,28 @@ export default function AddTour() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      title: "Cox's Bazar Beach Adventure",
-      description:
-        "Experience the world's longest natural sea beach with golden sandy shores, crystal clear waters, and breathtaking sunsets. Enjoy beach activities, local seafood, and explore nearby attractions including Himchari National Park and Inani Beach.",
-      location: "Cox's Bazar",
-      costFrom: "15000",
+      title: "",
+      description: "",
+      location: "",
+      costFrom: "",
       startDate: new Date(),
       endDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000), // 3 days later
-      departureLocation: "Dhaka",
-      arrivalLocation: "Cox's Bazar",
+      departureLocation: "",
+      arrivalLocation: "",
       included: [
-        { value: "Accommodation for 2 nights" },
-        { value: "All meals (breakfast, lunch, dinner)" },
-        { value: "Transportation (AC bus)" },
-        { value: "Professional tour guide" },
+        { value: "" },
       ],
       excluded: [
-        { value: "Personal expenses" },
-        { value: "Extra activities not mentioned" },
-        { value: "Travel insurance" },
+        { value: "" },
       ],
       amenities: [
-        { value: "Air-conditioned rooms" },
-        { value: "Free WiFi" },
-        { value: "Swimming pool access" },
-        { value: "Beach access" },
+        { value: "" },
       ],
       tourPlan: [
-        { value: "Day 1: Arrival and beach exploration" },
-        { value: "Day 2: Himchari National Park visit" },
-        { value: "Day 3: Inani Beach and departure" },
+        { value: "" },
       ],
-      maxGuest: "25",
-      minAge: "5",
+      maxGuest: "",
+      minAge: "",
       division: "",
       tourType: "",
     },
@@ -221,7 +209,7 @@ export default function AddTour() {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-5 mt-16">
+    <div className="container mx-auto my-10">
       <Card>
         <CardHeader>
           <CardTitle>Add New Tour</CardTitle>
@@ -241,7 +229,7 @@ export default function AddTour() {
                   <FormItem>
                     <FormLabel>Tour Title</FormLabel>
                     <FormControl>
-                      <Input {...field} />
+                      <Input {...field} placeholder="Tour Title" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -253,9 +241,9 @@ export default function AddTour() {
                   name="location"
                   render={({ field }) => (
                     <FormItem className="flex-1">
-                      <FormLabel>Location</FormLabel>
+                      <FormLabel>Tour Location</FormLabel>
                       <FormControl>
-                        <Input {...field} />
+                        <Input {...field} placeholder="Tour Location" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -266,9 +254,9 @@ export default function AddTour() {
                   name="costFrom"
                   render={({ field }) => (
                     <FormItem className="flex-1">
-                      <FormLabel>Cost</FormLabel>
+                      <FormLabel>Tour Cost</FormLabel>
                       <FormControl>
-                        <Input {...field} />
+                        <Input {...field} placeholder="Tour Cost" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -283,7 +271,7 @@ export default function AddTour() {
                     <FormItem className="flex-1">
                       <FormLabel>Departure Location</FormLabel>
                       <FormControl>
-                        <Input {...field} />
+                        <Input {...field} placeholder="Departure Location" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -296,7 +284,7 @@ export default function AddTour() {
                     <FormItem className="flex-1">
                       <FormLabel>Arrival Location</FormLabel>
                       <FormControl>
-                        <Input {...field} />
+                        <Input {...field} placeholder="Arrival Location" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -309,7 +297,7 @@ export default function AddTour() {
                   name="division"
                   render={({ field }) => (
                     <FormItem className="flex-1 ">
-                      <FormLabel>Division</FormLabel>
+                      <FormLabel>Tour Division</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
@@ -317,7 +305,7 @@ export default function AddTour() {
                       >
                         <FormControl>
                           <SelectTrigger className="w-full">
-                            <SelectValue />
+                            <SelectValue placeholder="Select" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -347,7 +335,7 @@ export default function AddTour() {
                       >
                         <FormControl>
                           <SelectTrigger className="w-full">
-                            <SelectValue />
+                            <SelectValue placeholder="Select" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -376,7 +364,7 @@ export default function AddTour() {
                     <FormItem className="flex-1">
                       <FormLabel>Max Guest</FormLabel>
                       <FormControl>
-                        <Input {...field} />
+                        <Input {...field} placeholder="Max Guest" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -389,7 +377,7 @@ export default function AddTour() {
                     <FormItem className="flex-1">
                       <FormLabel>Minimum Age</FormLabel>
                       <FormControl>
-                        <Input {...field} />
+                        <Input {...field} placeholder="Minimum Age" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -413,8 +401,7 @@ export default function AddTour() {
                                 !field.value && "text-muted-foreground"
                               )}
                             >
-                              {field.value ? (
-                                format(field.value, "PPP")
+                              {field.value ? (format(field.value, "PPP")
                               ) : (
                                 <span>Pick a date</span>
                               )}
@@ -495,7 +482,7 @@ export default function AddTour() {
                     <FormItem className="flex-1">
                       <FormLabel>Description</FormLabel>
                       <FormControl>
-                        <Textarea {...field} className="h-[205px]" />
+                        <Textarea {...field} placeholder="Description" className="h-[205px]" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -528,7 +515,7 @@ export default function AddTour() {
                         render={({ field }) => (
                           <FormItem className="flex-1">
                             <FormControl>
-                              <Input {...field} />
+                              <Input {...field} placeholder="Included" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -570,7 +557,7 @@ export default function AddTour() {
                         render={({ field }) => (
                           <FormItem className="flex-1">
                             <FormControl>
-                              <Input {...field} />
+                              <Input {...field} placeholder="Excluded" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -612,7 +599,7 @@ export default function AddTour() {
                         render={({ field }) => (
                           <FormItem className="flex-1">
                             <FormControl>
-                              <Input {...field} />
+                              <Input {...field} placeholder="Amenities" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -654,7 +641,7 @@ export default function AddTour() {
                         render={({ field }) => (
                           <FormItem className="flex-1">
                             <FormControl>
-                              <Input {...field} />
+                              <Input {...field} placeholder="Tour Plan" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>

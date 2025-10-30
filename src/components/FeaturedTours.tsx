@@ -37,7 +37,7 @@ export default function FeaturedTours() {
 
     return (
         <section className="py-16 sm:py-20 lg:py-24">
-            <div className="container mx-auto px-4 sm:px-5">
+            <div className="container mx-auto px-5">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
                         Featured <span className="text-primary">Tour Packages</span>
@@ -51,7 +51,7 @@ export default function FeaturedTours() {
                     {featuredTours.map((tour) => (
                         <Card
                             key={tour.id}
-                            className="overflow-hidden group hover:shadow-xl transition-all duration-300"
+                            className="overflow-hidden group hover:shadow-xl transition-all duration-300 p-0"
                         >
                             <div className="relative h-56 overflow-hidden">
                                 <img
