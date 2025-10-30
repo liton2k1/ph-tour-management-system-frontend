@@ -18,6 +18,8 @@ import Booking from "@/pages/Booking";
 import Home from "@/pages/Home";
 import Success from "@/pages/Success";
 import Fail from "@/pages/Fail";
+import Contact from "@/pages/Contact";
+import FAQ from "@/pages/FAQ";
 
 export const router = createBrowserRouter([
   {
@@ -30,7 +32,15 @@ export const router = createBrowserRouter([
       },
       {
         Component: About,
-        path: "about",
+        path: "/about",
+      },
+      {
+        Component: Contact,
+        path: "/contact",
+      },
+      {
+        Component: FAQ,
+        path: "/faq",
       },
       {
         Component: Tour,
