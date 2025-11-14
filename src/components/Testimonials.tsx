@@ -9,7 +9,8 @@ export default function Testimonials() {
       id: 1,
       name: "Ahmed Rahman",
       role: "Adventure Seeker",
-      comment: "Amazing experience! The tour was well-organized and the guides were very knowledgeable.",
+      comment:
+        "Amazing experience! The tour was well-organized and the guides were very knowledgeable.",
       rating: 5,
       avatar: "AR",
     },
@@ -17,7 +18,8 @@ export default function Testimonials() {
       id: 2,
       name: "Nadia Islam",
       role: "Family Traveler",
-      comment: "Perfect for families. My kids loved every moment of the tour. Highly recommended!",
+      comment:
+        "Perfect for families. My kids loved every moment of the tour. Highly recommended!",
       rating: 5,
       avatar: "NI",
     },
@@ -25,7 +27,8 @@ export default function Testimonials() {
       id: 3,
       name: "Karim Hassan",
       role: "Solo Traveler",
-      comment: "Great value for money. The destinations were breathtaking and the service was excellent.",
+      comment:
+        "Great value for money. The destinations were breathtaking and the service was excellent.",
       rating: 5,
       avatar: "KH",
     },
@@ -45,10 +48,16 @@ export default function Testimonials() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {testimonials.map((testimonial) => (
-            <Card key={testimonial.id} className="p-6 hover:shadow-lg transition-shadow">
+            <Card
+              key={testimonial.id}
+              className="p-6 hover:shadow-lg transition-shadow"
+            >
               <div className="flex gap-1 mb-4">
                 {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  <Star
+                    key={i}
+                    className="w-5 h-5 fill-yellow-400 text-yellow-400"
+                  />
                 ))}
               </div>
               <p className="text-muted-foreground mb-6 italic">
@@ -60,7 +69,9 @@ export default function Testimonials() {
                 </div>
                 <div>
                   <div className="font-semibold">{testimonial.name}</div>
-                  <div className="text-sm text-muted-foreground">{testimonial.role}</div>
+                  <div className="text-sm text-muted-foreground">
+                    {testimonial.role}
+                  </div>
                 </div>
               </div>
             </Card>
@@ -69,12 +80,18 @@ export default function Testimonials() {
 
         {/* Final CTA */}
         <div className="text-center mt-12 p-8 rounded-2xl bg-primary/5 border border-primary/20">
-          <h3 className="text-2xl font-bold mb-3">Ready to Start Your Adventure?</h3>
+          <h3 className="text-2xl font-bold mb-3">
+            Ready to Start Your Adventure?
+          </h3>
           <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-            Join thousands of happy travelers and explore the beauty of Bangladesh
+            Join thousands of happy travelers and explore the beauty of
+            Bangladesh
           </p>
-          <Link to="/all-tours">
-            <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
+          <Link to="/tour">
+            <Button
+              size="lg"
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
+            >
               Browse All Tours
               <ArrowRight className="w-5 h-5 ml-2" />
             </Button>

@@ -8,7 +8,6 @@ const Home = () => {
     <div>
       <Hero />
       <PopularDestinations />
-      <PopularDestinations />
       <WhyChooseUs />
       <Testimonials />
     </div>
